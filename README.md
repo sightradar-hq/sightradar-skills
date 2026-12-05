@@ -1,6 +1,6 @@
-# SightRadar face recognition skills
+# SightRadar Face Recognition API Skills
 
-Agent Skills that teach an AI coding agent to do face recognition with the [SightRadar API](https://sightradar.com): find every photo of a person from one selfie, compare two faces, detect faces, load large galleries, delete face data, and move off AWS Rekognition.
+Agent Skills that teach an AI coding agent to use the [SightRadar face recognition API](https://sightradar.com): find every photo of a person from one selfie, compare two faces, detect faces, load large galleries, delete face data, and move off AWS Rekognition.
 
 They follow the open [Agent Skills](https://agentskills.io) format (`SKILL.md`), so they work in Claude Code, Claude, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenClaw and other agents that read skills.
 
