@@ -1,0 +1,11 @@
+{
+  "name": "sightradar-face-recognition",
+  "displayName": "SightRadar Face Recognition",
+  "version": "1.0.0",
+  "description": "Face recognition skills for AI agents: find a person's photos from one selfie, compare two faces, detect faces, bulk-index galleries, delete face data and migrate from AWS Rekognition, using the SightRadar API.",
+  "author": { "name": "SightRadar team", "email": "sightradar.connect@gmail.com", "url": "https://sightradar.com" },
+  "homepage": "https://sightradar.com",
+  "repository": "https://github.com/sightradar-hq/sightradar-skills",
+  "license": "MIT",
+  "keywords": ["face-recognition", "face-search", "face-compare", "face-detection", "computer-vision", "photos", "rekognition", "sightradar"]
+}

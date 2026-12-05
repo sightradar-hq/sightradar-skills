@@ -1,0 +1,19 @@
+{
+  "name": "sightradar",
+  "owner": { "name": "SightRadar team", "email": "sightradar.connect@gmail.com", "url": "https://sightradar.com" },
+  "metadata": { "description": "Face recognition skills for the SightRadar API", "version": "1.0.0" },
+  "plugins": [
+    {
+      "name": "sightradar-face-recognition",
+      "source": "./",
+      "description": "Face recognition skills: face search from a selfie, face compare, face detect, batch indexing, face data deletion and AWS Rekognition migration.",
+      "version": "1.0.0",
+      "author": { "name": "SightRadar team" },
+      "homepage": "https://sightradar.com",
+      "repository": "https://github.com/sightradar-hq/sightradar-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["face-recognition", "face-search", "computer-vision"]
+    }
+  ]
+}
