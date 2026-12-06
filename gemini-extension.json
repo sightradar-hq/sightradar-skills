@@ -1,5 +1,5 @@
 {
   "name": "sightradar-face-recognition",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Face recognition skills for the SightRadar API: face search from a selfie, face compare, face detect, batch indexing, face data deletion and AWS Rekognition migration."
 }

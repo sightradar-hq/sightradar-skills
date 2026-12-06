@@ -39,6 +39,12 @@ npx skills add sightradar-hq/sightradar-skills --skill face-search
 /plugin install sightradar-face-recognition@sightradar
 ```
 
+**GitHub CLI** (Copilot and the other agents it supports):
+
+```bash
+gh skill install sightradar-hq/sightradar-skills
+```
+
 **Gemini CLI:**
 
 ```bash
