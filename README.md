@@ -13,7 +13,7 @@ They follow the open [Agent Skills](https://agentskills.io) format (`SKILL.md`),
 | [`face-compare`](skills/face-compare/SKILL.md) | "Are these two photos the same person?" | 1:1 comparison with a similarity score, and how to read it |
 | [`face-detect`](skills/face-detect/SKILL.md) | "Does this upload have exactly one clear face?" | Face count, boxes and quality, for validation, cropping or blurring |
 | [`face-batch-indexing`](skills/face-batch-indexing/SKILL.md) | "Index these 20,000 photo URLs" | Batch jobs of 1,000 URLs, signed webhooks, polling, retries |
-| [`face-data-deletion`](skills/face-data-deletion/SKILL.md) | "Remove this user's face data and confirm it is gone" | Soft and permanent deletes, restore, and verified erasure |
+| [`face-data-deletion`](skills/face-data-deletion/SKILL.md) | "Remove this user's face data and confirm the delete" | Soft and immediate deletes, restore, and confirming a delete |
 | [`rekognition-migration`](skills/rekognition-migration/SKILL.md) | "Port our Rekognition face search to SightRadar" | Route mapping, code changes and a safe migration runbook |
 
 Each skill stands alone, so you can install one or all of them.
@@ -72,12 +72,12 @@ Calls are paid with prepaid credits: 93 credits per photo in real time and 62 in
 - "Compare `id-photo.jpg` and `selfie.jpg` and tell me the similarity."
 - "Check every image in `./uploads` and list the ones without exactly one clear face."
 - "Write a webhook handler in Express that verifies SightRadar batch signatures."
-- "A guest asked to be removed from the `gala-2026` collection. Delete their data and show me the proof."
+- "A guest asked to be removed from the `gala-2026` collection. Delete their data and confirm it."
 - "List every Rekognition call in this repo and draft the SightRadar version."
 
 ## Responsible use
 
-Face data is sensitive personal data. These skills instruct the agent to work only with photos of people who have agreed to it, to never use face search to identify strangers, to ask before spending money or deleting anything permanently, and to treat a face match as a sign of resemblance, not proof of identity. You are responsible for meeting the privacy laws that apply to you.
+Face data is sensitive personal data. These skills instruct the agent to work only with photos of people who have agreed to it, to never use face search to identify strangers, to ask before spending money or deleting anything that cannot be restored, and to treat a face match as a sign of resemblance, not proof of identity. You are responsible for meeting the privacy laws that apply to you.
 
 ## What the skills use
 

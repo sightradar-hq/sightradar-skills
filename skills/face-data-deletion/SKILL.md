@@ -20,14 +20,14 @@ SightRadar stores faceprints, never the photos. Faceprints sit in three places, 
 | One registered selfie | `DELETE /v1/collections/{id}/selfies/{selfieId}` | immediate | none |
 | Every selfie of one user | `DELETE /v1/collections/{id}/users/{userId}` | immediate | none |
 
-**Soft** means the faces disappear from search and from the API at once and can be restored until the grace window ends. **Immediate** means there is no grace window and no restore.
+**Soft** means the faces disappear from search and from the API at once and can be restored until the grace window ends (7 days by default); after that they can never be restored. **Immediate** means there is no grace window and no restore.
 
 **What a delete does today:** deleted faces disappear from search and from the API at once. The encrypted files behind them stay in SightRadar's private storage for now: the step that erases them permanently is not running yet. Tell the user this when they ask for erasure or for proof of it. Current state: https://sightradar.com/docs/guides/deleting-data
 
 ## Rules for the agent
 
-- Deleting is the one thing here that cannot always be undone. **Name exactly what will be deleted and get a clear yes from the user before any delete that cannot be undone** (`?immediate=true`, `?compliance=true`, selfie and user deletes).
-- Prefer the soft default unless the user asked for erasure.
+- Deleting is the one thing here that cannot always be undone. **Name exactly what will be deleted and get a clear yes from the user before any delete.** Say whether it can be undone: a soft delete can be for 7 days; `?immediate=true`, `?compliance=true`, selfie and user deletes never can.
+- Prefer the soft default unless the user asked for a delete that cannot be undone, or is answering an erasure request.
 - Key: `export SIGHTRADAR_API_KEY="frs_..."`. Never print or commit it. If it is missing, ask the user to set it; do not ask them to paste it in chat.
 
 ```bash
@@ -49,7 +49,7 @@ curl -s -X DELETE "$B/v1/collections/event-2026" -H "$AUTH"
 curl -s -X POST "$B/v1/collections/event-2026/restore" -H "$AUTH"             # undo, any time before purge_after
 
 curl -s -X DELETE "$B/v1/collections/event-2026?immediate=true" -H "$AUTH"    # delete now, not restorable
-curl -s -X DELETE "$B/v1/collections/event-2026?compliance=true" -H "$AUTH"   # same, recorded as a compliance erasure
+curl -s -X DELETE "$B/v1/collections/event-2026?compliance=true" -H "$AUTH"   # same, recorded as a compliance request
 ```
 
 The delete runs in the background. Confirm it finished:
@@ -59,7 +59,7 @@ curl -s "$B/v1/collections/event-2026/deletion" -H "$AUTH"
 # {"phase":"completed","verified_zero":true,"deletion_class":"compliance","completed_at":"..."}
 ```
 
-The delete is complete when `phase` is `completed` **and** `verified_zero` is `true`: the faces and selfies were counted again, and none can be found by search or through the API. It does not cover the encrypted stored files yet, so do not report it as proof that they are erased. Poll every few seconds until then. `phase` is one of `not_deleting`, `deletion_pending`, `deleting`, `completed`, `blocked`. If it stays `blocked`, tell the user and point them to support@sightradar.com. After completion the same id can be started again, empty, with `POST /v1/collections/{id}/recreate`.
+The delete is complete when `phase` is `completed` **and** `verified_zero` is `true`: the faces and selfies were counted again, and none can be found by search or through the API. It does not cover the encrypted stored files yet, so do not report it as proof that they are erased. Poll every few seconds until then. `phase` is one of `not_deleting`, `deletion_pending`, `deleting`, `completed`, `blocked`. If it stays `blocked`, tell the user and point them to support@sightradar.com. After completion the same id can be started again, empty, with `POST /v1/collections/{id}/recreate`, unless it was a compliance delete.
 
 ## Delete one photo's faces
 
@@ -81,7 +81,7 @@ curl -s -X DELETE "$B/v1/collections/event-2026/selfies/s1" -H "$AUTH"          
 curl -s -X DELETE "$B/v1/collections/event-2026/selfies/s1?userId=u_42" -H "$AUTH"   # only that user's copy
 ```
 
-These cannot be undone, and they are checked: a 200 means SightRadar looked again after the delete and found no matching selfie. A 503 means one was still found; retry the same call. An unknown id returns 200 with nothing deleted. Add `?compliance=true` to record the delete as a compliance erasure.
+These cannot be undone, and they are checked: a 200 means SightRadar looked again after the delete and found no matching selfie. A 503 means one was still found; retry the same call. An unknown id returns 200 with nothing deleted. Add `?compliance=true` to record the delete as a compliance request.
 
 ## Handling an erasure request for one person
 

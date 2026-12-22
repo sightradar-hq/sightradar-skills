@@ -19,7 +19,7 @@ SightRadar covers the face collection part of Rekognition: index, search, compar
 | --- | --- |
 | `CreateCollection` | `POST /v1/collections` `{"collection_id": "..."}` (also created on first index) |
 | `ListCollections` / `DescribeCollection` | `GET /v1/collections` / `GET /v1/collections/{id}` |
-| `DeleteCollection` | `DELETE /v1/collections/{id}` (soft by default; `?immediate=true` to erase now) |
+| `DeleteCollection` | `DELETE /v1/collections/{id}` (soft by default; `?immediate=true` for a delete that cannot be undone) |
 | `IndexFaces` | `POST /v1/collections/{id}/index` |
 | `IndexFaces` with `MaxFaces=1` (a user's reference face) | `POST /v1/collections/{id}/selfies` |
 | `SearchFacesByImage` | `POST /v1/collections/{id}/search` |
