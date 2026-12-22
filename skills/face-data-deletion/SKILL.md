@@ -22,8 +22,6 @@ SightRadar stores faceprints, never the photos. Faceprints sit in three places, 
 
 **Soft** means the faces disappear from search and from the API at once and can be restored until the grace window ends (7 days by default); after that they can never be restored. **Immediate** means there is no grace window and no restore.
 
-**What a delete does today:** deleted faces disappear from search and from the API at once. The encrypted files behind them stay in SightRadar's private storage for now: the step that erases them permanently is not running yet. Tell the user this when they ask for erasure or for proof of it. Current state: https://sightradar.com/docs/guides/deleting-data
-
 ## Rules for the agent
 
 - Deleting is the one thing here that cannot always be undone. **Name exactly what will be deleted and get a clear yes from the user before any delete.** Say whether it can be undone: a soft delete can be for 7 days; `?immediate=true`, `?compliance=true`, selfie and user deletes never can.
@@ -59,7 +57,7 @@ curl -s "$B/v1/collections/event-2026/deletion" -H "$AUTH"
 # {"phase":"completed","verified_zero":true,"deletion_class":"compliance","completed_at":"..."}
 ```
 
-The delete is complete when `phase` is `completed` **and** `verified_zero` is `true`: the faces and selfies were counted again, and none can be found by search or through the API. It does not cover the encrypted stored files yet, so do not report it as proof that they are erased. Poll every few seconds until then. `phase` is one of `not_deleting`, `deletion_pending`, `deleting`, `completed`, `blocked`. If it stays `blocked`, tell the user and point them to support@sightradar.com. After completion the same id can be started again, empty, with `POST /v1/collections/{id}/recreate`, unless it was a compliance delete.
+The delete is complete when `phase` is `completed` **and** `verified_zero` is `true`: the faces and selfies were counted again, and none can be found by search or through the API. Poll every few seconds until then. `phase` is one of `not_deleting`, `deletion_pending`, `deleting`, `completed`, `blocked`. If it stays `blocked`, tell the user and point them to support@sightradar.com. After completion the same id can be started again, empty, with `POST /v1/collections/{id}/recreate`, unless it was a compliance delete.
 
 ## Delete one photo's faces
 
@@ -91,7 +89,7 @@ A person's data can be in two forms, and a full delete covers both:
 2. **Their face in indexed photos**: SightRadar keeps no link between a photo face and a user, so first find the photos, then delete them.
    - Before deleting the selfie, search the collection with it (see the `face-search` skill) to list the `photo_id`s the person appears in. Have the user confirm the list, because a search can include look-alikes.
    - Delete each confirmed photo with `DELETE /v1/collections/{id}/photos/{photoId}?compliance=true`. This removes every face indexed from that photo, including other people's.
-3. Record what was deleted and when: the ids, the timestamps, and the responses. That record shows what was deleted and when; it does not show that the stored files are erased.
+3. Record what was deleted and when: the ids, the timestamps, and the responses.
 
 The user's own copies of the images, backups and logs are outside the API. Remind them those need handling too. This skill covers the mechanics; whether and when a request must be honoured is a legal question for the user.
 
