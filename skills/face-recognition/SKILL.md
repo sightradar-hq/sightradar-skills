@@ -32,7 +32,7 @@ If the task skill is not installed, the sections below are enough to make any ca
 
 - **Billable calls spend the user's money.** Say what a run will cost before a loop or a batch, check the balance first, and send an `Idempotency-Key` on any call you might retry.
 - Refer to the key only as `$SIGHTRADAR_API_KEY`. Never print it, commit it, or put it in browser or mobile code.
-- Deletes are soft by default: restorable for 7 days, then never. Always confirm a delete with the user. Use `?immediate=true` or `?compliance=true` only when the user asks for a delete that cannot be undone. Deleted faces disappear from search and from the API at once; the encrypted files behind them are not erased yet, so do not report a delete as proof of erasure.
+- Deletes are soft by default: restorable for 7 days, then never. Always confirm a delete with the user. Use `?immediate=true` or `?compliance=true` only when the user asks for a delete that cannot be undone.
 - Face data is sensitive personal data. Index or register a person's face only when the user has that person's consent and a clear purpose, and never use face search to identify strangers.
 - A face match shows resemblance, not identity. For identity checks it is one signal next to document and liveness checks.
 
